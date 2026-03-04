@@ -136,7 +136,7 @@ class GCSClient:
     def arm_vehicle(self):
         """Arm the vehicle"""
         logger.info("=" * 70)
-        logger.info("🔓 Arming vehicle...")
+        logger.info("Arming vehicle...")
         logger.info("=" * 70)
         
         try:
@@ -150,7 +150,7 @@ class GCSClient:
                 param5=0, param6=0, param7=0
             )
             self.commands_sent += 1
-            logger.info("✅ ARM command sent")
+            logger.info("ARM command sent")
             time.sleep(1)
             
         except Exception as e:
@@ -159,7 +159,7 @@ class GCSClient:
     def takeoff(self, altitude: float = 10):
         """Command takeoff to specified altitude"""
         logger.info("=" * 70)
-        logger.info(f"🚁 Commanding takeoff to {altitude}m...")
+        logger.info(f"Commanding takeoff to {altitude}m...")
         logger.info("=" * 70)
         
         try:
@@ -174,7 +174,7 @@ class GCSClient:
                 param7=altitude  # Altitude
             )
             self.commands_sent += 1
-            logger.info(f"✅ TAKEOFF command sent (target: {altitude}m)")
+            logger.info(f"TAKEOFF command sent (target: {altitude}m)")
             time.sleep(2)
             
         except Exception as e:
@@ -183,7 +183,7 @@ class GCSClient:
     def goto_position(self, lat: float, lon: float, alt: float):
         """Navigate to specific GPS coordinates"""
         logger.info("=" * 70)
-        logger.info(f"🧭 Navigating to position...")
+        logger.info(f"Navigating to position...")
         logger.info("=" * 70)
         logger.info(f"Target: Lat={lat:.6f}, Lon={lon:.6f}, Alt={alt}m")
         
@@ -214,7 +214,7 @@ class GCSClient:
     def change_mode(self, mode: str = "GUIDED"):
         """Change flight mode"""
         logger.info("=" * 70)
-        logger.info(f"🎯 Changing mode to {mode}...")
+        logger.info(f"Changing mode to {mode}...")
         logger.info("=" * 70)
         
         # ArduCopter mode mappings
@@ -250,7 +250,7 @@ class GCSClient:
     def return_to_launch(self):
         """Command return to launch"""
         logger.info("=" * 70)
-        logger.info("🏠 Commanding Return to Launch (RTL)...")
+        logger.info("Commanding Return to Launch (RTL)...")
         logger.info("=" * 70)
         
         try:
@@ -272,7 +272,7 @@ class GCSClient:
     def land(self):
         """Command landing"""
         logger.info("=" * 70)
-        logger.info("🛬 Commanding landing...")
+        logger.info("Commanding landing...")
         logger.info("=" * 70)
         
         try:
@@ -442,7 +442,7 @@ class GCSClient:
     def disarm_vehicle(self):
         """Disarm the vehicle"""
         logger.info("=" * 70)
-        logger.info("🔒 Disarming vehicle...")
+        logger.info("Disarming vehicle...")
         logger.info("=" * 70)
         
         try:
@@ -464,7 +464,7 @@ class GCSClient:
     
     def request_telemetry(self):
         """Request telemetry streams"""
-        logger.info("📡 Requesting telemetry streams...")
+        logger.info("Requesting telemetry streams...")
         
         try:
             # Request data streams
@@ -483,7 +483,7 @@ class GCSClient:
     def run_mission_scenario(self):
         """Run a typical mission scenario"""
         logger.info("=" * 70)
-        logger.info("🎯 Running Normal Mission Scenario")
+        logger.info("Running Normal Mission Scenario")
         logger.info("=" * 70)
         
         # Wait for connection
@@ -779,7 +779,7 @@ Examples:
     conn_config = config.get('connection', {})
     
     # Get target from CLI or config
-    target_host = args.target or conn_config.get('aegis_ip', '127.0.0.1')
+    target_host = args.target or conn_config.get('aegis_ip', '10.147.50.17')
     target_port = args.port or conn_config.get('aegis_port', 14560)
     
     # Determine if GCS is compromised
